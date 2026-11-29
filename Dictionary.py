@@ -1,51 +1,52 @@
-hausa_dictionary = {
-    'hello': 'Sannu',
-    'good morning': 'Ina kwana',
-    'good afternoon': 'Ina wuni',
-    'good evening': 'Ina yamma',
-    'thank you': 'Na gode',
-    'please': 'Don Allah',
-    'water': 'Ruwa',
-    'food': 'Abinci',
-    'house': 'Gida',
-    'mother': 'Uwa',
-    'father': 'Uba',
-    'child': 'Yaro',
-    'king': 'Sarki',
-    'man': 'Namiji',
-    'woman': 'Mace',
-    'friend': 'Aboki',
-    'love': 'Kauna',
-    'god': 'Allah',
-    'money': 'Kudi',
-    'market': 'Kasuwa'
+
+yoruba_dictionary = {
+    "Hello": "Ẹ n lẹ",
+    "Book": "Ìwé",
+    "School": "Ilé-ẹ̀kọ́",
+    "Water": "Omi",
+    "Food": "Oúnjẹ",
+    "Computer": "Kọ̀ǹpútà",
+    "Teacher": "Olùkọ́",
+    "Student": "Akẹ́kọ̀ọ́",
+    "House": "Ilé",
+    "Love": "Ìfẹ́",
+    "Friend": "Ọ̀rẹ́",
+    "Table": "Tábìlì",
+    "Chair": "Àga",
+    "Pen": "Pẹ́ńsù",
+    "Sun": "Òòrùn",
+    "Moon": "Òṣùpá",
+    "Car": "Ọkọ̀ ayọ́kẹ́lẹ́",
+    "Apple": "Ápù",
+    "Family": "Ẹbí",
+    "Music": "Orin"
 }
 
-print("===== ENGLISH TO HAUSA DICTIONARY =====")
-print("Available language: Hausa")
+print("====================================")
+print("   ENGLISH TO YORUBA DICTIONARY   ")
+print("====================================")
 
-choice = input("Select a language to translate to: ")
-choice = choice.lower().strip()
+print("\nAvailable English words:")
 
-if choice == "hausa":
-    selected_dictionary = hausa_dictionary
-    language = "Hausa"
-else:
-    print("Invalid choice. Please type Hausa.")
-    selected_dictionary = None
+for word in yoruba_dictionary:
+    print(word)
 
-if selected_dictionary != None:
-    print("\nYou selected", language)
-    print("Available words are:")
-    for word in selected_dictionary:
-        print(word)
+print("\nType 'exit' to close the dictionary.")
 
-    word = input("\nEnter English word to translate: ")
-    word = word.lower().strip()
+while True:
+    search_word = input("\nEnter an English word: ").strip()
 
-    if word in selected_dictionary:
-        print("Translation in", language, "is:", selected_dictionary[word])
-    else:
-        print("Word not found in dictionary")
+    if search_word.lower() == "exit":
+        print("\nThank you for using the dictionary!")
+        break
 
-    print("Thank you for using the dictionary.")
+    found = False
+
+    for english, yoruba in yoruba_dictionary.items():
+        if search_word.lower() == english.lower():
+            print("Yoruba Translation:", yoruba)
+            found = True
+            break
+
+    if not found:
+        print("Sorry, this word is not in the dictionary.")
